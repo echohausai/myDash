@@ -592,12 +592,196 @@ body::after {
   .gm-card { padding: 16px; }
   .gm-progress-num { font-size: 36px; }
 }
+
+/* ===== XP Level Bar ===== */
+.xp-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.055);
+}
+.xp-level-badge {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 48px;
+}
+.xp-level-num {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #C9A227;
+  line-height: 1;
+}
+.xp-level-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+  margin-top: 2px;
+}
+.xp-bar-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.xp-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.xp-rank-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+.xp-progress-text {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+.xp-track {
+  height: 3px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.xp-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7A5C10, #C9A227 80%, #E8C547);
+  border-radius: 2px;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  min-width: 0;
+}
+@media (max-width: 480px) {
+  .xp-bar-wrap { padding: 12px 14px; gap: 12px; }
+  .xp-level-num { font-size: 22px; }
+}
+
+/* ===== Business Stats (Operations) ===== */
+.ops-section { margin-top: 24px; }
+.ops-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.ops-tile {
+  padding: 16px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.055);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.ops-tile:hover {
+  background: rgba(255,255,255,0.045);
+  border-color: rgba(255,255,255,0.10);
+}
+.ops-tile.ops-lit {
+  border-color: rgba(201,162,39,0.30);
+  background: rgba(201,162,39,0.04);
+}
+.ops-tile-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.ops-tile-value {
+  font-size: 34px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  line-height: 1;
+  outline: none;
+}
+.ops-tile-value.ops-gold { color: #C9A227; }
+.ops-tile-value[contenteditable="true"] {
+  outline: 1px solid rgba(255,255,255,0.16);
+  border-radius: 4px;
+  padding: 0 4px;
+  margin: 0 -4px;
+  background: rgba(0,0,0,0.28);
+}
+.ops-meta-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ops-meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.055);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ops-meta-pill-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+.ops-meta-pill.ops-streak-on {
+  background: rgba(201,162,39,0.08);
+  border-color: rgba(201,162,39,0.25);
+  color: #C9A227;
+}
+.ops-meta-pill.ops-streak-on .ops-meta-pill-label { color: rgba(201,162,39,0.6); }
+@media (max-width: 640px) {
+  .ops-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 380px) {
+  .ops-grid { grid-template-columns: 1fr; }
+  .ops-tile-value { font-size: 28px; }
+}
 </style>
 </head>
 <body>
 <div class="page">
 
-  <h1 class="dash-title">My Dashboard</h1>
+  <h1 class="dash-title">Command Center</h1>
+
+  <!-- XP Level Bar -->
+  <div class="xp-bar-wrap">
+    <div class="xp-level-badge">
+      <div class="xp-level-num" id="xpLevelNum">1</div>
+      <div class="xp-level-label">Level</div>
+    </div>
+    <div class="xp-bar-main">
+      <div class="xp-title-row">
+        <div class="xp-rank-title" id="xpRankTitle">Söldner</div>
+        <div class="xp-progress-text" id="xpProgressText">0 / 100 XP</div>
+      </div>
+      <div class="xp-track">
+        <div class="xp-fill" id="xpFill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
 
   <div class="ticker-row">
     <div class="goal-ticker" id="goalTicker" aria-live="polite" aria-atomic="true">
@@ -686,6 +870,44 @@ body::after {
         <button type="button" id="tomorrowAddBtn"    class="gm-add">+ Add</button>
         <button type="button" id="tomorrowPolishBtn" class="gm-polish">✨ Polish</button>
         <div class="gm-status" id="tomorrowStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Operations Panel -->
+  <div class="ops-section">
+    <div class="section-title">Operations</div>
+    <div class="ops-grid">
+      <div class="ops-tile" id="opsTileDemos">
+        <div class="ops-tile-label">Demos Sent</div>
+        <div class="ops-tile-value" id="opsDemos" tabindex="0">0</div>
+      </div>
+      <div class="ops-tile" id="opsTileCalls">
+        <div class="ops-tile-label">Calls Booked</div>
+        <div class="ops-tile-value" id="opsCalls" tabindex="0">0</div>
+      </div>
+      <div class="ops-tile" id="opsTileClients">
+        <div class="ops-tile-label">Active Clients</div>
+        <div class="ops-tile-value" id="opsClients" tabindex="0">0</div>
+      </div>
+      <div class="ops-tile" id="opsTileMrr">
+        <div class="ops-tile-label">Monthly Revenue</div>
+        <div class="ops-tile-value ops-gold" id="opsMrr" tabindex="0">€0</div>
+      </div>
+    </div>
+    <div class="ops-meta-row">
+      <div class="ops-meta-pill" id="opsStreakPill">
+        <span class="ops-meta-pill-label">Streak</span>
+        <span id="opsStreakVal">0</span>
+        <span>days</span>
+      </div>
+      <div class="ops-meta-pill">
+        <span class="ops-meta-pill-label">XP</span>
+        <span id="opsXpVal">0</span>
+      </div>
+      <div class="ops-meta-pill">
+        <span class="ops-meta-pill-label">Rank</span>
+        <span id="opsRankVal">Söldner · Lv 1</span>
       </div>
     </div>
   </div>
@@ -1051,8 +1273,13 @@ body::after {
       const list = getGoals(key);
       if (!list[idx]) return;
       list[idx].done = cb.checked;
-      if (cb.checked) list[idx].doneAt = Date.now();
-      else delete list[idx].doneAt;
+      if (cb.checked) {
+        list[idx].doneAt = Date.now();
+        adjustXP(list[idx].xp || DEFAULT_XP);
+      } else {
+        delete list[idx].doneAt;
+        adjustXP(-(list[idx].xp || DEFAULT_XP));
+      }
       setGoals(key, list);
       reload();
     });
@@ -1290,19 +1517,151 @@ body::after {
     loadTomorrow
   );
 
+  // ---------- XP + Level System ----------
+  const DEFAULT_XP = 25;
+
+  function getXP() {
+    try { return Math.max(0, Number(JSON.parse(localStorage.getItem('xp_total'))) || 0); } catch (e) { return 0; }
+  }
+  function setXP(v) {
+    try { localStorage.setItem('xp_total', JSON.stringify(Math.max(0, v))); } catch (e) {}
+  }
+  function adjustXP(delta) { setXP(getXP() + delta); renderXPBar(); renderOpsPanel(); }
+
+  function calcLevel(xp) {
+    const bands = [
+      { title: 'Söldner',      count: 5,  start: 0,     end: 500 },
+      { title: 'Stratege',     count: 5,  start: 500,   end: 2000 },
+      { title: 'Krieger',      count: 10, start: 2000,  end: 10000 },
+      { title: 'Befehlshaber', count: 15, start: 10000, end: 30000 },
+      { title: 'Kriegsherr',   count: 15, start: 30000, end: 75000 },
+      { title: 'Legende',      count: 0,  start: 75000, end: Infinity }
+    ];
+    let offset = 1;
+    for (const b of bands) {
+      if (b.end === Infinity || xp < b.end) {
+        if (b.end === Infinity) {
+          const extra = Math.floor((xp - b.start) / 5000);
+          return { level: 50 + extra, title: b.title, xpIn: (xp - b.start) % 5000, xpFor: 5000 };
+        }
+        const xpPerLvl = (b.end - b.start) / b.count;
+        const lvlsIn   = Math.floor((xp - b.start) / xpPerLvl);
+        return {
+          level:  offset + lvlsIn,
+          title:  b.title,
+          xpIn:   Math.round(xp - (b.start + lvlsIn * xpPerLvl)),
+          xpFor:  Math.round(xpPerLvl)
+        };
+      }
+      offset += b.count;
+    }
+  }
+
+  function renderXPBar() {
+    const xp   = getXP();
+    const info = calcLevel(xp);
+    document.getElementById('xpLevelNum').textContent    = info.level;
+    document.getElementById('xpRankTitle').textContent   = info.title;
+    document.getElementById('xpProgressText').textContent =
+      info.xpIn.toLocaleString() + ' / ' + info.xpFor.toLocaleString() + ' XP';
+    const pct = Math.min(100, (info.xpIn / info.xpFor) * 100);
+    document.getElementById('xpFill').style.width = pct + '%';
+  }
+
+  // ---------- Operations Panel ----------
+  function getOpsStats() {
+    try {
+      const s = JSON.parse(localStorage.getItem('ops_stats'));
+      return Object.assign({ demos: 0, calls: 0, clients: 0, mrr: 0 }, s || {});
+    } catch (e) { return { demos: 0, calls: 0, clients: 0, mrr: 0 }; }
+  }
+  function setOpsStats(s) {
+    try { localStorage.setItem('ops_stats', JSON.stringify(s)); } catch (e) {}
+  }
+
+  function renderOpsPanel() {
+    const s    = getOpsStats();
+    const xp   = getXP();
+    const info = calcLevel(xp);
+    const st   = loadStreak();
+
+    document.getElementById('opsDemos').textContent   = s.demos;
+    document.getElementById('opsCalls').textContent   = s.calls;
+    document.getElementById('opsClients').textContent = s.clients;
+    document.getElementById('opsMrr').textContent     = '€' + s.mrr.toLocaleString();
+    document.getElementById('opsStreakVal').textContent = st.count;
+    document.getElementById('opsXpVal').textContent   = xp.toLocaleString();
+    document.getElementById('opsRankVal').textContent = info.title + ' · Lv ' + info.level;
+
+    const streakPill = document.getElementById('opsStreakPill');
+    streakPill.classList.toggle('ops-streak-on', st.count > 0);
+
+    const tileMap = [
+      ['opsTileDemos', s.demos],
+      ['opsTileCalls', s.calls],
+      ['opsTileClients', s.clients],
+      ['opsTileMrr', s.mrr]
+    ];
+    tileMap.forEach(([id, val]) => {
+      document.getElementById(id).classList.toggle('ops-lit', val > 0);
+    });
+  }
+
+  function wireOpsTileEdit(valueId, field, isCurrency) {
+    const el = document.getElementById(valueId);
+    el.addEventListener('click', function () {
+      if (el.getAttribute('contenteditable') === 'true') return;
+      const s = getOpsStats();
+      const displayVal = el.textContent;
+      el.setAttribute('contenteditable', 'true');
+      el.textContent = String(s[field]);
+      el.focus();
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      window.getSelection().removeAllRanges();
+      window.getSelection().addRange(range);
+
+      function commit() {
+        el.removeAttribute('contenteditable');
+        const raw = el.textContent.replace(/[^0-9.]/g, '');
+        const val = Number(raw) || 0;
+        const updated = getOpsStats();
+        updated[field] = val;
+        setOpsStats(updated);
+        renderOpsPanel();
+      }
+      function cancel() {
+        el.removeAttribute('contenteditable');
+        el.textContent = displayVal;
+      }
+      el.addEventListener('blur', commit, { once: true });
+      el.addEventListener('keydown', function onKey(e) {
+        if (e.key === 'Enter')  { e.preventDefault(); el.removeEventListener('keydown', onKey); el.blur(); }
+        if (e.key === 'Escape') { e.preventDefault(); el.removeEventListener('keydown', onKey); cancel(); }
+      });
+    });
+  }
+
+  wireOpsTileEdit('opsDemos',   'demos',   false);
+  wireOpsTileEdit('opsCalls',   'calls',   false);
+  wireOpsTileEdit('opsClients', 'clients', false);
+  wireOpsTileEdit('opsMrr',     'mrr',     true);
+
   // ---------- Boot ----------
   rollover();
   processStreak();
   loadToday();
   loadTomorrow();
   renderStreak();
+  renderXPBar();
+  renderOpsPanel();
   updateDayRing();
   setInterval(updateDayRing, 60 * 1000);
   startTicker();
 
   // Re-render when storage changes from another tab (or our bridged parent).
   window.addEventListener('storage', () => {
-    loadToday(); loadTomorrow(); renderStreak();
+    loadToday(); loadTomorrow(); renderStreak(); renderXPBar(); renderOpsPanel();
   });
 })();
 </script>
